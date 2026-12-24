@@ -11,8 +11,8 @@ export function Emblem({ className }: { className?: string }) {
   });
   return (
     <svg viewBox="-42 -50 84 92" className={clsx("aspect-[84/92] w-auto overflow-visible", className)} aria-hidden>
-      {/* Tilted 18° clockwise like the logo; nudged so the tilted shape stays visually centred. */}
-      <g transform="translate(-3.5 1)">
+      {/* Tilted 18° clockwise like the logo; offset measured so the tilted bulb and rays sit centred in the badge. */}
+      <g transform="translate(-2.3 -6.1)">
       <g transform="rotate(18 0 -4)" fill="none" stroke="var(--accent)" strokeLinecap="round" strokeLinejoin="round">
         {rays.map((l, i) => <line key={i} {...l} strokeWidth="3.2" />)}
         <path d="M-10,21 C-10,12 -22,5 -22,-8 A22,22 0 1 1 22,-8 C22,5 10,12 10,21 Z" strokeWidth="3" />
