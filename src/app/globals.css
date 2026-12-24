@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
+/* ---------- Design tokens ----------
+   Structure modelled on ecell.in: white content sections, dark cards, dark header/hero/stats/footer,
+   Bebas Neue headings and Poppins body. Colours from the Innovation Club logo: black, neon yellow
+   (#F2E14C) and green (#3BD448). Neon yellow only sits on black; on white, headings use a deeper
+   logo gold (#B39A00, 3.3:1) and small accent text uses #8A7600 (4.5:1).
+   `.on-dark` (and every .frame card) switches the tokens for black surfaces. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --panel: #f6f5ef;       /* alternate light sections (warm, tied to the yellow) */
+  --card: #141414;        /* dark cards (ecell's slate) */
+  --raised: #ffffff;
+  --hover: #f1efe6;
+  --ink: #111111;
+  --ink-2: #444444;
+  --ink-3: #6f6f6f;
+  --line: #e4e2d8;
+  --line-2: #d2cfc2;
+  --accent: #f2e14c;      /* logo yellow: fills, borders and text on black */
+  --accent-text: #8a7600; /* small accent text on white */
+  --heading: #b39a00;     /* Bebas headings on white */
+  --accent-soft: rgba(242, 225, 76, 0.12);
+  --green: #3bd448;
+  --green-text: #4fe05b;
+  --on-accent: #0a0a0a;
+  --btn: #0a0a0a;         /* solid button: black pill, yellow text on white sections */
+  --btn-fg: #f2e14c;
+  --glow: rgba(242, 225, 76, 0.4);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  .on-dark,
+  .frame {
+    --bg: #0a0a0a;
+    --panel: #0f0f0f;
+    --raised: #1c1c1c;
+    --hover: #232323;
+    --ink: #ffffff;
+    --ink-2: #d4d4d4;
+    --ink-3: #9a9a9a;
+    --line: #2a2a2a;
+    --line-2: #3a3a3a;
+    --accent-text: #f2e14c;
+    --heading: #f2e14c;
+    --btn: #f2e14c;
+    --btn-fg: #0a0a0a;
+    color: var(--ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-green: var(--green);
+  --color-green-text: var(--green-text);
+  --color-on-accent: var(--on-accent);
+  --color-heading: var(--heading);
+  --color-btn: var(--btn);
+  --color-btn-fg: var(--btn-fg);
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bebas), Impact, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--heading);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1280px;
+  padding-inline: clamp(16px, 4vw, 56px);
+}
+
+/* Bebas Neue heading in logo yellow (ecell: Bebas 64px, accent colour) */
+@utility heading {
+  font-family: var(--font-bebas), Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+/* ecell initiative card: 20px radius, two inset 1px accent borders (12px/r15 and 20px/r10) */
+@utility frame {
+  position: relative;
+  border-radius: 20px;
+  background: var(--card);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid var(--accent);
+    transition: opacity 0.3s;
+  }
+  &::before { inset: 12px; border-radius: 15px; }
+  &::after { inset: 20px; border-radius: 10px; }
+}
+
+@utility label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* light pulse travelling along the editions pipeline */
+@keyframes pipeline-flow { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.pipeline-flow { animation: pipeline-flow 3.2s ease-in-out infinite; }
+@media (max-width: 767px) {
+  .pipeline-flow { background: linear-gradient(180deg, transparent, var(--heading), transparent) !important; }
+  @keyframes pipeline-flow-y { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+  .pipeline-flow { animation-name: pipeline-flow-y; }
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 30s linear infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+.animate-bounce-down { animation: bounce-down 1.8s ease-in-out infinite; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; width: 100%; flex-wrap: wrap; justify-content: center; row-gap: 20px; }
+  .marquee-dup { display: none; }
 }
