@@ -57,19 +57,37 @@ export default function AboutPage() {
       <section className="py-14 md:py-20">
         <div className="shell">
           <SectionHeading title="Our Journey" className="mb-8 md:mb-12" />
-          <div className="grid gap-6 md:grid-cols-2">
-            {editions.map((e, i) => (
-              <Reveal key={e.year} delay={i * 0.08} className="on-dark rounded-xl bg-card p-6 md:p-8">
-                <p className="font-display text-5xl leading-none text-accent md:text-7xl">{e.year}</p>
-                <h3 className="mt-3 text-xl font-bold text-white">{e.title}</h3>
-                <p className="mt-1 text-sm font-medium text-green">{e.date} · {e.venue}</p>
-                <p className="mt-4 leading-relaxed text-ink-2">{e.summary}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {e.facts.map((f) => <li key={f} className="rounded-full border border-accent/50 px-3 py-1 text-xs font-semibold text-accent">{f}</li>)}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
+          {/* Zigzag timeline: outlined year on one side of a thin gold spine, details on the other */}
+          <ol className="relative mx-auto max-w-5xl">
+            <span aria-hidden className="absolute top-3 bottom-3 left-[7px] w-px bg-[linear-gradient(180deg,transparent,var(--heading)_8%,var(--heading)_92%,transparent)] md:left-1/2" />
+            {editions.map((e, i) => {
+              const flip = i % 2 === 1;
+              return (
+                <Reveal as="li" key={e.year} delay={i * 0.06} className="group relative grid items-center gap-1 py-6 pl-10 md:grid-cols-2 md:gap-0 md:py-8 md:pl-0">
+                  <span aria-hidden className={`absolute top-[54px] left-0 size-[15px] -translate-y-1/2 md:top-1/2 rounded-full border-[3px] border-bg md:left-1/2 md:-translate-x-1/2 ${i === 0 ? "bg-heading shadow-[0_0_0_5px_var(--accent-soft),0_0_18px_var(--glow)]" : "bg-heading/70"}`} />
+                  <p
+                    className={`heading text-6xl leading-none text-transparent transition-colors duration-500 [-webkit-text-stroke:1.5px_var(--heading)] group-hover:text-heading md:text-[112px] ${flip ? "md:order-2 md:pl-14" : "md:pr-14 md:text-right"}`}
+                  >
+                    {e.year}
+                  </p>
+                  <div className={flip ? "md:order-1 md:pr-14 md:text-right" : "md:pl-14"}>
+                    {i === 0 && <span className="mb-2 inline-block rounded-full bg-black px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-accent uppercase">Latest</span>}
+                    <h3 className="text-lg font-bold text-ink md:text-xl">{e.title}</h3>
+                    <p className="mt-0.5 text-sm font-medium text-accent-text">{e.date === e.year ? e.venue : `${e.date} · ${e.venue}`}</p>
+                    <p className={`mt-2 max-w-md text-[15px] leading-relaxed text-ink-2 ${flip ? "md:ml-auto" : ""}`}>{e.summary}</p>
+                    <ul className={`mt-3 flex flex-wrap gap-x-4 gap-y-1 ${flip ? "md:justify-end" : ""}`}>
+                      {e.facts.map((f) => (
+                        <li key={f} className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink uppercase">
+                          <span aria-hidden className="size-1.5 rounded-full bg-heading" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
