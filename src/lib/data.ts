@@ -182,6 +182,15 @@ export const editions: {
     winners: ["Software: Team Null Pointers", "Hardware: Team Bugs"],
   },
   {
+    year: "2024",
+    date: "2024",
+    venue: "CMRIT, Bengaluru",
+    title: "The Social Hackathon 2024",
+    summary:
+      "About 400+ participants from across India, with 32 teams qualifying for the 24-hour finale on campus.",
+    facts: ["400+ participants", "32 finalist teams"],
+  },
+  {
     year: "2023",
     date: "June 2023",
     venue: "CMRIT, Bengaluru",

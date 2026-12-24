@@ -105,9 +105,9 @@ export default function Home() {
             Our flagship national-level 24-hour hackathon, where teams from across India build technology for social impact.
           </SectionHeading>
           {/* Pipeline: oldest → newest, one compact stage per edition */}
-          <ol className="relative grid gap-6 md:grid-cols-3 md:gap-8">
+          <ol className="relative grid gap-6 md:grid-cols-4 md:gap-8">
             {/* track: vertical on mobile, horizontal through the nodes on desktop */}
-            <span aria-hidden className="absolute top-2 bottom-2 left-[27px] w-0.5 md:left-[35px] overflow-hidden bg-heading/25 md:top-[35px] md:right-[16.66%] md:bottom-auto md:left-[16.66%] md:h-0.5 md:w-auto">
+            <span aria-hidden className="absolute top-2 bottom-2 left-[27px] w-0.5 md:left-[35px] overflow-hidden bg-heading/25 md:top-[35px] md:right-[12.5%] md:bottom-auto md:left-[12.5%] md:h-0.5 md:w-auto">
               <span className="pipeline-flow absolute inset-0 bg-[linear-gradient(90deg,transparent,var(--heading),transparent)]" />
             </span>
             {[...editions].reverse().map((e, i, all) => {

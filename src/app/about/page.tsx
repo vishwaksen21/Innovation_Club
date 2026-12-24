@@ -57,7 +57,7 @@ export default function AboutPage() {
       <section className="py-14 md:py-20">
         <div className="shell">
           <SectionHeading title="Our Journey" className="mb-8 md:mb-12" />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {editions.map((e, i) => (
               <Reveal key={e.year} delay={i * 0.08} className="on-dark rounded-xl bg-card p-6 md:p-8">
                 <p className="font-display text-5xl leading-none text-accent md:text-7xl">{e.year}</p>
