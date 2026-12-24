@@ -214,10 +214,9 @@ export const team: Member[] = [
   { name: "Vishwak Sen", role: "Event Management Head", image: "/team/vishwak.jpg", linkedin: "https://www.linkedin.com/in/vishwaksen21/" },
   { name: "Nirbhik", role: "PR Head", image: "/team/nirbhik.jpeg", linkedin: "https://www.linkedin.com/in/nirbhik-chaki" },
   { name: "Deeksha Pandu", role: "Design Team Head", image: "/team/deeksha1.jpeg", linkedin: "https://www.linkedin.com/in/deeksha-pandu-29b09732a" },
+  { name: "Vaibhav", role: "Design Team Head", image: "/team/vaibhav.jpg", linkedin: "https://www.linkedin.com/in/vaibhav-khanna-52785632a" },
   { name: "Harris", role: "Coordinator", image: "/team/harris.jpeg" },
   { name: "Ujjayani", role: "Coordinator", image: "/team/ujjayani.jpeg" },
   { name: "Deeksha", role: "Coordinator", image: "/team/deeksha.jpeg", linkedin: "https://www.linkedin.com/in/deeksha-ganiga-681260356" },
   { name: "Priscilla", role: "Coordinator", image: "/team/pri.jpeg", linkedin: "https://www.linkedin.com/in/priscilla-shiny-145102398/" },
-  { name: "Sunil", role: "Coordinator", image: "/team/sunil.jpeg", linkedin: "https://www.linkedin.com/in/sunil-kumar-1093a3338" },
-  { name: "Vaibhav", role: "Coordinator", image: "/team/vaibhav.jpg", linkedin: "https://www.linkedin.com/in/vaibhav-khanna-52785632a" },
 ];
