@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Eye, Target } from "lucide-react";
+import { PhotoStrip } from "@/components/photo-strip";
 import { Reveal } from "@/components/reveal";
 import { Button, CoinBadge, PageBanner, SectionHeading } from "@/components/ui";
 import { getContent } from "@/lib/content";
@@ -63,7 +64,7 @@ export default async function AboutPage() {
                   >
                     {e.year}
                   </p>
-                  <div className={flip ? "md:order-1 md:pr-14 md:text-right" : "md:pl-14"}>
+                  <div className={`min-w-0 ${flip ? "md:order-1 md:pr-14 md:text-right" : "md:pl-14"}`}>
                     {i === 0 && <span className="mb-2 inline-block rounded-full bg-black px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-accent uppercase">Latest</span>}
                     <h3 className="text-lg font-bold text-ink md:text-xl">{e.title}</h3>
                     <p className="mt-0.5 text-sm font-medium text-accent-text">{e.date === e.year ? e.venue : `${e.date} · ${e.venue}`}</p>
@@ -76,6 +77,7 @@ export default async function AboutPage() {
                         </li>
                       ))}
                     </ul>
+                    <PhotoStrip photos={e.photos} title={`${e.title} ${e.year}`} className={`mt-4 w-fit max-w-full md:max-w-md ${flip ? "md:ml-auto" : ""}`} />
                   </div>
                 </Reveal>
               );

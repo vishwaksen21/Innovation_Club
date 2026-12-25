@@ -26,6 +26,9 @@ export const nav = [
 
 /** Club events. The `featured` one (The Social Hackathon) leads the Events page; the rest are newest first.
  *  Posters live in /public/events. Date, time and venue are optional because not every poster gives them. */
+/** An event or edition photo, uploaded from the admin panel. */
+export type Photo = { src: string; width: number; height: number; caption?: string };
+
 export type ClubEvent = {
   slug: string;
   kind: string;
@@ -38,6 +41,7 @@ export type ClubEvent = {
   summary: string;
   poster: { src: string; width: number; height: number };
   featured?: boolean;
+  photos?: Photo[];
   href?: string;
   /** Short vertical label for the home page panels; events without one are left out there. */
   short?: string;
@@ -195,7 +199,7 @@ export const sponsors: Sponsor[] = [
   { name: "The Belgian Waffle Co.", note: "Sponsor", logo: { src: "/sponsors/belgian-waffle-co.png", width: 699, height: 669 } },
 ];
 
-export type Edition = { year: string; date: string; venue: string; title: string; summary: string; facts: string[]; winners?: string[] };
+export type Edition = { year: string; date: string; venue: string; title: string; summary: string; facts: string[]; winners?: string[]; photos?: Photo[] };
 
 export const editions: Edition[] = [
   {

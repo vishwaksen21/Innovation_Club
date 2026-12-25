@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarDays, Clock, MapPin, Ticket, Trophy } from "lucide-react";
 import clsx from "clsx";
+import { PhotoStrip } from "@/components/photo-strip";
 import { Reveal } from "@/components/reveal";
 import { Button, PageBanner, SectionHeading } from "@/components/ui";
 import { getContent } from "@/lib/content";
@@ -63,11 +64,12 @@ export default async function EventsPage() {
           <div aria-hidden className="absolute top-1/2 left-1/4 -z-10 size-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(242,225,76,.14),transparent_62%)]" />
           <div className="shell grid items-center gap-10 md:grid-cols-2 md:gap-16">
             <Reveal className="mx-auto w-full max-w-[280px] md:max-w-[420px]"><Poster e={featured} className="bg-[#1c1c1c] ring-1 ring-accent/30" /></Reveal>
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className="min-w-0">
               <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-bold tracking-[0.14em] text-on-accent uppercase">Our Flagship Event</span>
               <p className="mt-5 text-sm font-semibold tracking-[0.14em] text-green uppercase">{featured.kind}</p>
               <h2 className="heading mt-2 text-[40px] md:text-[72px]">{featured.title}</h2>
               <p className="mt-5 max-w-lg text-base leading-[1.6] text-ink-2 md:text-lg">{featured.summary}</p>
+              <PhotoStrip photos={featured.photos} title={featured.title} className="mt-6 max-w-lg" />
               {featured.href && <div className="mt-8"><Button href={featured.href} size="md">Explore {featured.title}</Button></div>}
             </Reveal>
           </div>
@@ -81,12 +83,13 @@ export default async function EventsPage() {
             {rest.map((e, i) => (
               <article key={e.slug} id={e.slug} className="grid scroll-mt-[110px] items-center gap-6 md:grid-cols-2 md:gap-16">
                 <Reveal className={clsx("mx-auto w-full max-w-[280px] md:max-w-[420px]", i % 2 && "md:order-2")}><Poster e={e} /></Reveal>
-                <Reveal delay={0.1}>
+                <Reveal delay={0.1} className="min-w-0">
                   <p className="text-sm font-semibold tracking-[0.14em] text-accent-text uppercase">{e.kind}</p>
                   <h2 className="heading mt-2 text-[40px] md:text-[64px]">{e.title}</h2>
                   {e.subtitle && <p className="mt-1 text-xl font-semibold text-ink">{e.subtitle}</p>}
                   <p className="mt-5 max-w-lg text-base leading-[1.6] text-ink-2 md:text-lg">{e.summary}</p>
                   <Details e={e} />
+                  <PhotoStrip photos={e.photos} title={e.title} className="mt-5 max-w-lg" />
                 </Reveal>
               </article>
             ))}

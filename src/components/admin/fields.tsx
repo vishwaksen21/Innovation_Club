@@ -2,8 +2,9 @@
 
 import { useRef, useState } from "react";
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
-import { ImageUp, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ImageUp, ImagePlus, Loader2, X } from "lucide-react";
 import { fb } from "@/lib/firebase";
+import type { Photo } from "@/lib/data";
 
 export const inputCls =
   "w-full rounded-lg border border-line-2 bg-bg px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none";
@@ -13,7 +14,7 @@ export type Img = { src: string; width: number; height: number };
 export type FieldDef<T> = {
   key: keyof T & string;
   label: string;
-  type: "text" | "textarea" | "number" | "checkbox" | "lines" | "facts" | "color" | "image" | "image-dims";
+  type: "text" | "textarea" | "number" | "checkbox" | "lines" | "facts" | "color" | "image" | "image-dims" | "photos";
   hint?: string;
   placeholder?: string;
   wide?: boolean;
@@ -78,6 +79,8 @@ export function FieldInput<T>({ field, value, onChange }: { field: FieldDef<T>; 
       return wrap(<ImageField value={str ? { src: str, width: 0, height: 0 } : undefined} onChange={(img) => onChange(img?.src)} maxDim={800} />);
     case "image-dims":
       return wrap(<ImageField value={value as Img | undefined} onChange={onChange} withDims maxDim={1600} />);
+    case "photos":
+      return <div className="sm:col-span-2">{label}<div className="mt-1.5"><PhotosField value={(value as Photo[] | undefined) ?? []} onChange={(v) => onChange(v.length ? v : undefined)} /></div></div>;
   }
 }
 
@@ -127,6 +130,71 @@ function ImageField({ value, onChange, withDims, maxDim }: { value?: Img; onChan
         )}
         {error && <p className="text-xs text-red-400">{error}</p>}
       </div>
+    </div>
+  );
+}
+
+/** Several photos: pick many files at once, then caption, reorder or remove them. */
+function PhotosField({ value, onChange }: { value: Photo[]; onChange: (v: Photo[]) => void }) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [progress, setProgress] = useState("");
+  const [error, setError] = useState("");
+
+  async function onFiles(files: FileList | null) {
+    if (!files?.length) return;
+    setError("");
+    const added: Photo[] = [];
+    const list = [...files];
+    for (const [i, file] of list.entries()) {
+      setProgress(`Uploading ${i + 1} of ${list.length}…`);
+      try {
+        added.push(await uploadImage(file, 1600));
+      } catch (e) {
+        setError(`${file.name}: ${e instanceof Error ? e.message : "upload failed"}`);
+      }
+    }
+    onChange([...value, ...added]);
+    setProgress("");
+    if (fileRef.current) fileRef.current.value = "";
+  }
+  const move = (i: number, d: -1 | 1) => {
+    const out = [...value];
+    [out[i], out[i + d]] = [out[i + d], out[i]];
+    onChange(out);
+  };
+
+  return (
+    <div>
+      {value.length > 0 && (
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {value.map((p, i) => (
+            <li key={`${p.src}-${i}`} className="overflow-hidden rounded-lg border border-line-2 bg-white/5">
+              {/* eslint-disable-next-line @next/next/no-img-element -- admin preview */}
+              <img src={p.src} alt="" className="aspect-[4/3] w-full object-cover" />
+              <div className="space-y-2 p-2">
+                <input className={`${inputCls} py-1.5 text-xs`} value={p.caption ?? ""} placeholder="Caption (optional)"
+                  onChange={(e) => onChange(value.map((q, j) => (j === i ? { ...q, caption: e.target.value || undefined } : q)))} />
+                <div className="flex justify-between">
+                  <span className="flex gap-1">
+                    <button type="button" aria-label="Move left" disabled={i === 0} onClick={() => move(i, -1)} className="grid size-7 place-items-center rounded text-ink-2 hover:bg-white/10 disabled:opacity-30"><ArrowLeft size={14} /></button>
+                    <button type="button" aria-label="Move right" disabled={i === value.length - 1} onClick={() => move(i, 1)} className="grid size-7 place-items-center rounded text-ink-2 hover:bg-white/10 disabled:opacity-30"><ArrowRight size={14} /></button>
+                  </span>
+                  <button type="button" aria-label="Remove photo" onClick={() => onChange(value.filter((_, j) => j !== i))} className="grid size-7 place-items-center rounded text-ink-2 hover:bg-white/10 hover:text-red-400"><X size={14} /></button>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <button type="button" disabled={!!progress} onClick={() => fileRef.current?.click()}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-on-accent disabled:opacity-60">
+          {progress ? <Loader2 size={16} className="animate-spin" /> : <ImagePlus size={16} />} {progress || "Add photos"}
+        </button>
+        <span className="text-xs text-ink-3">You can select several at once. Remember to Save.</span>
+        <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => onFiles(e.target.files)} />
+      </div>
+      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
     </div>
   );
 }

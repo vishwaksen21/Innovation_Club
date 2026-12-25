@@ -34,6 +34,7 @@ const eventFields: FieldDef<ClubEvent>[] = [
   { key: "poster", label: "Poster", type: "image-dims", wide: true },
   { key: "href", label: "Link", type: "text", hint: "optional button link" },
   { key: "featured", label: "Flagship event", type: "checkbox" },
+  { key: "photos", label: "Photos", type: "photos", hint: "shown under the event on the Events page" },
 ];
 
 const sponsorFields: FieldDef<Sponsor>[] = [
@@ -51,6 +52,7 @@ const editionFields: FieldDef<Edition>[] = [
   { key: "summary", label: "Summary", type: "textarea", wide: true },
   { key: "facts", label: "Facts", type: "lines", wide: true },
   { key: "winners", label: "Winners", type: "lines", wide: true },
+  { key: "photos", label: "Photos", type: "photos", hint: "shown in About → Our Journey" },
 ];
 
 const statFields: FieldDef<Stat>[] = [
@@ -124,15 +126,16 @@ function validate(key: ContentKey, value: unknown): string | null {
     return null;
   };
   const first = (msgs: (string | null)[]) => msgs.find(Boolean) ?? null;
+  const badPhotos = (what: string, photos?: { src: string; width: number; height: number }[]) => first((photos ?? []).map((p, i) => badImg(`${what}, photo ${i + 1}`, p)));
   switch (key) {
     case "team": return need(value as Member[], ["name", "role", "image"], "Member") ?? first((value as Member[]).map((m) => badImg(m.name, m.image)));
     case "sponsors": return need(value as Sponsor[], ["name", "note"], "Sponsor") ?? first((value as Sponsor[]).map((sp) => badImg(sp.name, sp.logo)));
-    case "editions": return need(value as Edition[], ["year", "title", "summary"], "Edition");
+    case "editions": return need(value as Edition[], ["year", "title", "summary"], "Edition") ?? first((value as Edition[]).map((e) => badPhotos(e.year, e.photos)));
     case "events": {
       const evs = value as ClubEvent[];
       const slugs = evs.map((e) => e.slug);
       const dup = slugs.find((s, i) => slugs.indexOf(s) !== i);
-      return need(evs as never, ["title", "slug", "kind", "summary", "poster.src"], "Event") ?? first(evs.map((e) => badImg(e.title, e.poster))) ?? (dup ? `Two events use the slug “${dup}”.` : null);
+      return need(evs as never, ["title", "slug", "kind", "summary", "poster.src"], "Event") ?? first(evs.map((e) => badImg(e.title, e.poster) ?? badPhotos(e.title, e.photos))) ?? (dup ? `Two events use the slug “${dup}”.` : null);
     }
     case "settings": return null;
   }
