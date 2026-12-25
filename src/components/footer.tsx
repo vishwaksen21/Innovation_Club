@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { events, nav, site, socials } from "@/lib/data";
+import { getContent } from "@/lib/content";
+import { nav, site } from "@/lib/data";
 import { InstagramIcon, LinkedinIcon } from "./icons";
 import { Logo } from "./logo";
 import { FooterEmail } from "./footer-email";
 
-const initiatives = [
-  { label: "The Social Hackathon", href: "/hackathon" },
-  { label: "Social Hackathon Website", href: socials.hackathonSite },
-  ...events.filter((e) => !e.featured).map((e) => ({ label: e.title, href: `/events#${e.slug}` })),
-]
-
 /** ecell-style footer: logo + socials, accent column headings, tinted copyright bar. */
-export function Footer() {
+export async function Footer() {
+  const { events, settings: socials } = await getContent();
+  const initiatives = [
+    { label: "The Social Hackathon", href: "/hackathon" },
+    { label: "Social Hackathon Website", href: socials.hackathonSite },
+    ...events.filter((e) => !e.featured).map((e) => ({ label: e.title, href: `/events#${e.slug}` })),
+  ];
   const year = new Date().getFullYear();
   const heading = "text-base font-bold text-accent uppercase";
   const link = "text-sm text-white transition-colors hover:text-accent";
@@ -56,13 +57,16 @@ export function Footer() {
         <div className="col-span-2 md:col-span-3 xl:col-span-1">
           <p className={heading}>Contact</p>
           <ul className="mt-3 space-y-2.5">
-            <li><a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${link} flex gap-3`}><MapPin size={18} className="mt-0.5 shrink-0 text-accent" /><span>{site.address}</span></a></li>
+            <li><a href={socials.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${link} flex gap-3`}><MapPin size={18} className="mt-0.5 shrink-0 text-accent" /><span>{socials.address}</span></a></li>
             <li><a href={`mailto:${socials.email}`} className={`${link} flex gap-3`}><Mail size={18} className="mt-0.5 shrink-0 text-accent" />{socials.email}</a></li>
             <li><a href={`tel:${socials.phone.replace(/\s+/g, "")}`} className={`${link} flex gap-3`}><Phone size={18} className="mt-0.5 shrink-0 text-accent" />{socials.phone}</a></li>
           </ul>
         </div>
       </div>
-      <div className="bg-black/40 px-6 py-3.5 text-center text-sm text-accent">© {year} Copyright: Innovation Club, CMRIT</div>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-black/40 px-6 py-3.5 text-center text-sm text-accent">
+        <span>© {year} Copyright: Innovation Club, CMRIT</span>
+        <Link href="/admin" className="rounded-full border border-accent/40 px-3 py-0.5 text-xs font-semibold tracking-wider text-accent/80 uppercase transition hover:border-accent hover:text-accent">Admin</Link>
+      </div>
     </footer>
   );
 }

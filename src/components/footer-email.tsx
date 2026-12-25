@@ -1,10 +1,11 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { socials } from "@/lib/data";
+import { useContent } from "./content-provider";
 
 /** ecell-style pill: visitor leaves their email, and their mail app opens a note to the club (same approach as the contact form). */
 export function FooterEmail() {
+  const { settings: socials } = useContent();
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const email = new FormData(e.currentTarget).get("email");

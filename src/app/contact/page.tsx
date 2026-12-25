@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/contact-form";
 import { InstagramIcon, LinkedinIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { PageBanner } from "@/components/ui";
-import { site, socials } from "@/lib/data";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,14 +13,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const channels: { label: string; value: string; href: string; icon: ReactNode }[] = [
-  { label: "Email", value: socials.email, href: `mailto:${socials.email}`, icon: <Mail size={20} /> },
-  { label: "Phone", value: socials.phone, href: `tel:${socials.phone.replace(/\s+/g, "")}`, icon: <Phone size={20} /> },
-  { label: "Instagram", value: "@innovation_cmrit", href: socials.instagram, icon: <InstagramIcon size={20} /> },
-  { label: "LinkedIn", value: "Innovation Club", href: socials.linkedin, icon: <LinkedinIcon size={18} /> },
-];
-
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { settings: socials } = await getContent();
+  const handle = socials.instagram.replace(/\/+$/, "").split("/").pop();
+  const channels: { label: string; value: string; href: string; icon: ReactNode }[] = [
+    { label: "Email", value: socials.email, href: `mailto:${socials.email}`, icon: <Mail size={20} /> },
+    { label: "Phone", value: socials.phone, href: `tel:${socials.phone.replace(/\s+/g, "")}`, icon: <Phone size={20} /> },
+    { label: "Instagram", value: handle ? `@${handle}` : "Instagram", href: socials.instagram, icon: <InstagramIcon size={20} /> },
+    { label: "LinkedIn", value: "Innovation Club", href: socials.linkedin, icon: <LinkedinIcon size={18} /> },
+  ];
   return (
     <>
       <PageBanner title="Contact Us" crumb="Contact">Want to join the club, have a question about the hackathon, or want to partner with us? We&apos;d love to hear from you.</PageBanner>
@@ -44,11 +45,11 @@ export default function ContactPage() {
             </Reveal>
           ))}
           <Reveal delay={0.25}>
-            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-5 rounded-2xl border border-dashed border-line-2 p-5 transition hover:border-heading">
+            <a href={socials.mapsUrl} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-5 rounded-2xl border border-dashed border-line-2 p-5 transition hover:border-heading">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-line-2 text-heading"><MapPin size={20} /></span>
               <span>
                 <span className="label block">Find us</span>
-                <span className="mt-1 block text-ink-2">{site.address}</span>
+                <span className="mt-1 block text-ink-2">{socials.address}</span>
               </span>
             </a>
           </Reveal>

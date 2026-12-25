@@ -2,11 +2,12 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import { hackathon } from "@/lib/data";
+import { useContent } from "./content-provider";
 import { Button, CoinBadge } from "./ui";
 
 /** ecell-style hero: left-aligned Bebas title + paragraph + Know More, emblem coin on the right. */
 export function Hero() {
+  const { settings: s } = useContent();
   return (
     <section className="on-dark relative isolate flex min-h-svh items-center overflow-hidden bg-black pt-[86px]">
       <div aria-hidden className="grid-bg absolute inset-0 -z-10 [mask-image:linear-gradient(to_right,black,transparent_85%)]" />
@@ -29,8 +30,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
             className="mt-4 max-w-[560px] text-base leading-[1.6] text-white md:mt-6 md:text-xl"
           >
-            The Innovation Club of CMR Institute of Technology, Bengaluru, turns bright ideas into working solutions,
-            and hosts {hackathon.name}, a national-level 24-hour hackathon where 1000+ teams compete to build technology for social impact.
+            {s.heroText}
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="mt-8 flex flex-wrap gap-4 md:mt-10">
             <Button href="/about">Know More</Button>

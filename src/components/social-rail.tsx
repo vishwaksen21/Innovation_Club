@@ -1,9 +1,10 @@
 import { Mail } from "lucide-react";
-import { socials } from "@/lib/data";
+import { getContent } from "@/lib/content";
 import { InstagramIcon, LinkedinIcon } from "./icons";
 
 /** ecell-style fixed right rail: dark box, accent icons. */
-export function SocialRail() {
+export async function SocialRail() {
+  const { settings: socials } = await getContent();
   const items = [
     { label: "LinkedIn", href: socials.linkedin, icon: <LinkedinIcon size={24} /> },
     { label: "Instagram", href: socials.instagram, icon: <InstagramIcon size={26} /> },

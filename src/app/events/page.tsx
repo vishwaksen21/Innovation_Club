@@ -4,7 +4,8 @@ import { CalendarDays, Clock, MapPin, Ticket, Trophy } from "lucide-react";
 import clsx from "clsx";
 import { Reveal } from "@/components/reveal";
 import { Button, PageBanner, SectionHeading } from "@/components/ui";
-import { events, type ClubEvent } from "@/lib/data";
+import { getContent } from "@/lib/content";
+import type { ClubEvent } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -48,7 +49,8 @@ function Details({ e }: { e: ClubEvent }) {
   );
 }
 
-export default function EventsPage() {
+export default async function EventsPage() {
+  const { events } = await getContent();
   const featured = events.find((e) => e.featured);
   const rest = events.filter((e) => !e.featured);
   return (

@@ -1,6 +1,6 @@
 /**
- * Single source of truth for site content.
- * Edit this file to update events, team, links and FAQs. No component changes needed.
+ * Default site content. When Firebase is configured, admins edit the live copy at /admin
+ * (stored in Firestore) and these values are only the fallback.
  */
 
 export const site = {
@@ -11,17 +11,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://innovation-club-cmrit.vercel.app",
   description:
     "The Innovation Club of CMR Institute of Technology, Bengaluru. We turn bright ideas into working solutions, and host The Social Hackathon, a national-level 24-hour hackathon for social impact.",
-  address: "CMR Institute of Technology, AECS Layout, ITPL Main Road, Kundalahalli, Bengaluru 560037",
-  mapsUrl: "https://maps.google.com/?q=CMR+Institute+of+Technology+Bengaluru",
 };
 
-export const socials = {
-  instagram: "https://www.instagram.com/innovation_cmrit",
-  linkedin: "https://www.linkedin.com/in/innovation-club-4847a2333/",
-  email: "innovationclub@cmrit.ac.in",
-  phone: "+91 7019151370",
-  hackathonSite: "https://social-hackathon.vercel.app/",
-};
 
 export const nav = [
   { label: "Home", href: "/" },
@@ -122,17 +113,74 @@ export const events: ClubEvent[] = [
   },
 ];
 
-export const hackathon = {
-  name: "The Social Hackathon",
-  tagline: "Technology for social impact.",
-  about: [
+export const hackathon = { name: "The Social Hackathon" };
+
+export type Stat = { value: number; prefix?: string; suffix?: string; label: string };
+
+/** Site text and links editable from the admin panel. */
+export type Settings = {
+  heroText: string;
+  whatIsText: string;
+  whatWeDoIntro: string;
+  /** Four stats on the home page band (icons are fixed by position). */
+  stats: Stat[];
+  /** Three "What We Do" cards (icons are fixed by position). */
+  pillars: { title: string; text: string }[];
+  facultyCoordinator: string;
+  aboutParagraphs: string[];
+  mission: string;
+  vision: string;
+  hackathonTagline: string;
+  hackathonAbout: string[];
+  email: string;
+  phone: string;
+  address: string;
+  mapsUrl: string;
+  instagram: string;
+  linkedin: string;
+  hackathonSite: string;
+};
+
+export const settings: Settings = {
+  heroText:
+    "The Innovation Club of CMR Institute of Technology, Bengaluru, turns bright ideas into working solutions, and hosts The Social Hackathon, a national-level 24-hour hackathon where 1000+ teams compete to build technology for social impact.",
+  whatIsText:
+    "“Innovation Club CMRIT brings together students who want to build, not just learn. Through hands-on sessions, team projects and The Social Hackathon, a national-level 24-hour hackathon, we help students turn everyday problems into working prototypes, with mentors, peers and a stage to show what they've built.”",
+  whatWeDoIntro: "A student platform for innovators from every department, building creativity and a better society through technology.",
+  stats: [
+    { value: 1000, suffix: "+", label: "Teams Registered" },
+    { value: 50, prefix: "₹", suffix: "K", label: "Prize Pool" },
+    { value: 24, suffix: "H", label: "Non-stop Hacking" },
+    { value: 6, label: "Impact Themes" },
+  ],
+  pillars: [
+    { title: "The Social Hackathon", text: "Our flagship: a national-level 24-hour hackathon where teams from across India build technology for social impact." },
+    { title: "Campus Events", text: "Innovite treasure hunts, Shark Tank pitches at Cultura, faculty debates and networking meet-ups through the year." },
+    { title: "Innovation Ecosystem", text: "Part of CMRIT's Institution's Innovation Council (IIC), alongside the Idea Club and Start-up Club, growing a culture of building on campus." },
+  ],
+  facultyCoordinator: "Dr. Sharmila K P",
+  aboutParagraphs: [
+    "The Innovation Club is a student-led club at CMR Institute of Technology, Bengaluru. We bring together creators, developers and thinkers who want to solve meaningful real-world problems using technology.",
+    "Our flagship event, The Social Hackathon, is a national-level 24-hour hackathon. In 2026 it drew 1000+ registered teams, with 90 finalist teams from five states building on our campus.",
+  ],
+  mission: "To give every student the space, team and confidence to turn an idea into a working prototype, and to point that energy at problems that matter to society.",
+  vision: "A campus where building is the default: students graduate having shipped real solutions, not just written about them.",
+  hackathonTagline: "Technology for social impact.",
+  hackathonAbout: [
     "The Social Hackathon (SH) is a national-level innovation event hosted by CMR Institute of Technology, Bangalore.",
     "It brings together creators, developers, and thinkers to solve meaningful real-world problems using technology.",
     "From sustainability to healthcare, SH encourages participants to go beyond code and build impactful solutions.",
   ],
+  email: "innovationclub@cmrit.ac.in",
+  phone: "+91 7019151370",
+  address: "CMR Institute of Technology, AECS Layout, ITPL Main Road, Kundalahalli, Bengaluru 560037",
+  mapsUrl: "https://maps.google.com/?q=CMR+Institute+of+Technology+Bengaluru",
+  instagram: "https://www.instagram.com/innovation_cmrit",
+  linkedin: "https://www.linkedin.com/in/innovation-club-4847a2333/",
+  hackathonSite: "https://social-hackathon.vercel.app/",
 };
 
-/** Club events. Add new ones at the top; set `upcoming: true` for future events. */
+
 /** Social Hackathon editions, newest first. Sources: the official site, The Hindu (2025), The Hans India (2023), EduAdvice (2026). */
 export type Sponsor = { name: string; note: string; logo?: { src: string; width: number; height: number }; /** Logo panel colour when the logo is made for a coloured background (default white). */ plate?: string };
 
@@ -147,15 +195,9 @@ export const sponsors: Sponsor[] = [
   { name: "The Belgian Waffle Co.", note: "Sponsor", logo: { src: "/sponsors/belgian-waffle-co.png", width: 699, height: 669 } },
 ];
 
-export const editions: {
-  year: string;
-  date: string;
-  venue: string;
-  title: string;
-  summary: string;
-  facts: string[];
-  winners?: string[];
-}[] = [
+export type Edition = { year: string; date: string; venue: string; title: string; summary: string; facts: string[]; winners?: string[] };
+
+export const editions: Edition[] = [
   {
     year: "2026",
     date: "13 – 14 May 2026",
@@ -220,3 +262,8 @@ export const team: Member[] = [
   { name: "Deeksha", role: "Coordinator", image: "/team/deeksha.jpeg", linkedin: "https://www.linkedin.com/in/deeksha-ganiga-681260356" },
   { name: "Priscilla", role: "Coordinator", image: "/team/pri.jpeg", linkedin: "https://www.linkedin.com/in/priscilla-shiny-145102398/" },
 ];
+
+export type Content = { team: Member[]; events: ClubEvent[]; sponsors: Sponsor[]; editions: Edition[]; settings: Settings };
+export const contentKeys = ["team", "events", "sponsors", "editions", "settings"] as const;
+export type ContentKey = (typeof contentKeys)[number];
+export const defaultContent: Content = { team, events, sponsors, editions, settings };

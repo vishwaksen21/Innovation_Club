@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Paste into Firebase console → Firestore Database → Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // An admin is a signed-in user whose email has a document in /admins (document id = lowercase email).
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));
+    }
+
+    // Site content: anyone can read (the website does), only admins can write.
+    match /content/{section} {
+      allow read: if true;
+      allow write: if isAdmin() && section in ['team', 'events', 'sponsors', 'editions', 'settings'];
+    }
+
+    // Uploaded images (served by /api/img/{id}): anyone can read, only admins can add or remove.
+    match /images/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+    }
+
+    // The admins list is managed only in the Firebase console. A user may read only their own entry.
+    match /admins/{email} {
+      allow read: if request.auth != null && request.auth.token.email.lower() == email;
+      allow write: if false;
+    }
+  }
+}

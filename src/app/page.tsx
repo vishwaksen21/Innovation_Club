@@ -6,22 +6,16 @@ import { Reveal } from "@/components/reveal";
 import { EventPanels } from "@/components/event-panels";
 import { SponsorStrip } from "@/components/sponsor-strip";
 import { Button, FullTeamPhoto, SectionHeading } from "@/components/ui";
-import { editions } from "@/lib/data";
+import { getContent } from "@/lib/content";
 
-const pillars = [
-  { icon: Rocket, title: "The Social Hackathon", text: "Our flagship: a national-level 24-hour hackathon where teams from across India build technology for social impact." },
-  { icon: CalendarHeart, title: "Campus Events", text: "Innovite treasure hunts, Shark Tank pitches at Cultura, faculty debates and networking meet-ups through the year." },
-  { icon: Lightbulb, title: "Innovation Ecosystem", text: "Part of CMRIT's Institution's Innovation Council (IIC), alongside the Idea Club and Start-up Club, growing a culture of building on campus." },
-];
+// Icons are fixed by position; the text comes from the editable settings.
+const pillarIcons = [Rocket, CalendarHeart, Lightbulb];
+const statIcons = [Users, Trophy, Clock, Lightbulb];
 
-const stats = [
-  { icon: Users, value: 1000, suffix: "+", label: "Teams Registered" },
-  { icon: Trophy, value: 50, prefix: "₹", suffix: "K", label: "Prize Pool" },
-  { icon: Clock, value: 24, suffix: "H", label: "Non-stop Hacking" },
-  { icon: Lightbulb, value: 6, label: "Impact Themes" },
-];
-
-export default function Home() {
+export default async function Home() {
+  const { editions, sponsors, settings: s } = await getContent();
+  const stats = s.stats.map((st, i) => ({ ...st, icon: statIcons[i % statIcons.length] }));
+  const pillars = s.pillars.map((p, i) => ({ ...p, icon: pillarIcons[i % pillarIcons.length] }));
   return (
     <>
       <Hero />
@@ -29,11 +23,7 @@ export default function Home() {
       {/* What is */}
       <section id="what" className="scroll-mt-[86px] pt-14 pb-10 md:pt-20 md:pb-16">
         <div className="shell">
-          <SectionHeading title="What is Innovation Club?">
-            &ldquo;Innovation Club CMRIT brings together students who want to build, not just learn. Through hands-on sessions,
-            team projects and The Social Hackathon, a national-level 24-hour hackathon, we help students turn everyday problems into
-            working prototypes, with mentors, peers and a stage to show what they&apos;ve built.&rdquo;
-          </SectionHeading>
+          <SectionHeading title="What is Innovation Club?">{s.whatIsText}</SectionHeading>
         </div>
       </section>
 
@@ -42,13 +32,13 @@ export default function Home() {
         <div aria-hidden className="grid-bg absolute inset-0 -z-10" />
         <div aria-hidden className="absolute top-1/2 left-1/2 -z-10 size-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(242,225,76,.12),transparent_62%)]" />
         <dl className="shell grid grid-cols-2 gap-y-10 md:gap-y-14 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.08} className="flex flex-col items-center text-center">
-              <s.icon size={88} strokeWidth={1} className="size-14 text-white md:size-[88px]" aria-hidden />
+          {stats.map((st, i) => (
+            <Reveal key={`${st.label}-${i}`} delay={i * 0.08} className="flex flex-col items-center text-center">
+              <st.icon size={88} strokeWidth={1} className="size-14 text-white md:size-[88px]" aria-hidden />
               <dd className="mt-3 text-[28px] leading-tight font-bold text-accent md:mt-4 md:text-[35px]">
-                <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
+                <Counter value={st.value} prefix={st.prefix} suffix={st.suffix} />
               </dd>
-              <dt className="text-base font-semibold text-white md:text-xl">{s.label}</dt>
+              <dt className="text-base font-semibold text-white md:text-xl">{st.label}</dt>
             </Reveal>
           ))}
         </dl>
@@ -58,11 +48,11 @@ export default function Home() {
       <section className="py-14 md:py-20">
         <div className="shell">
           <SectionHeading title="What We Do" className="mb-8 md:mb-12">
-            A student platform for innovators from every department, building creativity and a better society through technology.
+            {s.whatWeDoIntro}
           </SectionHeading>
           <div className="grid gap-8 md:grid-cols-3">
             {pillars.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.08} className="group [perspective:1200px]">
+              <Reveal key={`${p.title}-${i}`} delay={i * 0.08} className="group [perspective:1200px]">
                 <div
                   tabIndex={0}
                   className="grid h-full min-h-[230px] outline-none md:min-h-[340px] transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] focus:[transform:rotateY(180deg)]"
@@ -79,7 +69,7 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-10 text-center text-ink-3">Faculty coordinator: <span className="font-semibold text-ink">Dr. Sharmila K P</span></p>
+          {s.facultyCoordinator && <p className="mt-10 text-center text-ink-3">Faculty coordinator: <span className="font-semibold text-ink">{s.facultyCoordinator}</span></p>}
         </div>
       </section>
 
@@ -169,7 +159,7 @@ export default function Home() {
             The brands and organisations that have backed Innovation Club and its events.
           </SectionHeading>
           <Reveal>
-            <SponsorStrip />
+            <SponsorStrip sponsors={sponsors} />
           </Reveal>
           <div className="mt-10 text-center">
             <Button href="/sponsors" size="md">View All Sponsors</Button>

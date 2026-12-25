@@ -6,12 +6,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { nav, socials } from "@/lib/data";
+import { nav } from "@/lib/data";
+import { useContent } from "./content-provider";
 import { Logo } from "./logo";
 
 /** ecell-style header: transparent over the hero, solid on scroll; uppercase Poppins links. */
 export function Header() {
   const pathname = usePathname();
+  const { settings: s } = useContent();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -95,7 +97,7 @@ export function Header() {
             </nav>
             <div className="shell mt-auto pb-10">
               <Link href="/contact" className="flex h-12 items-center justify-center rounded-full bg-accent font-bold text-on-accent uppercase">Join Us</Link>
-              <a href={`mailto:${socials.email}`} className="mt-4 block text-center text-sm text-ink-3">{socials.email}</a>
+              <a href={`mailto:${s.email}`} className="mt-4 block text-center text-sm text-ink-3">{s.email}</a>
             </div>
           </motion.div>
         )}

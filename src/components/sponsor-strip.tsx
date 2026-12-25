@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { sponsors } from "@/lib/data";
+import type { Sponsor } from "@/lib/data";
 
 /** Home page: one slim, slowly scrolling row of sponsor logos. Pauses on hover. */
-export function SponsorStrip() {
+export function SponsorStrip({ sponsors }: { sponsors: Sponsor[] }) {
   const row = (dup: boolean) =>
     sponsors.map((s) => (
       <li key={`${s.name}${dup ? "-dup" : ""}`} aria-hidden={dup || undefined} className={dup ? "marquee-dup mr-3 sm:mr-5" : "mr-3 sm:mr-5"}>

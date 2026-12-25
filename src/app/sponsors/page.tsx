@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/reveal";
 import { SponsorCard } from "@/components/sponsor-card";
 import { Button, PageBanner, SectionHeading } from "@/components/ui";
-import { socials, sponsors } from "@/lib/data";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our Sponsors",
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sponsors" },
 };
 
-export default function SponsorsPage() {
+export default async function SponsorsPage() {
+  const { sponsors, settings: socials } = await getContent();
   return (
     <>
       <PageBanner title="Our Sponsors" crumb="Sponsors">

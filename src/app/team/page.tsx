@@ -3,7 +3,8 @@ import Image from "next/image";
 import { LinkedinIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { FullTeamPhoto, PageBanner, SectionHeading } from "@/components/ui";
-import { team, type Member } from "@/lib/data";
+import { getContent } from "@/lib/content";
+import type { Member } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Team",
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/team" },
 };
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const { team } = await getContent();
   const leads = team.filter((m) => m.role !== "Coordinator");
   const coordinators = team.filter((m) => m.role === "Coordinator");
   return (

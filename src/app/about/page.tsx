@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Eye, Target } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { Button, CoinBadge, PageBanner, SectionHeading } from "@/components/ui";
-import { editions, site } from "@/lib/data";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const values = [
-  { icon: Target, title: "Our Mission", text: "To give every student the space, team and confidence to turn an idea into a working prototype, and to point that energy at problems that matter to society." },
-  { icon: Eye, title: "Our Vision", text: "A campus where building is the default: students graduate having shipped real solutions, not just written about them." },
-];
-
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { editions, settings: s } = await getContent();
+  const values = [
+    { icon: Target, title: "Our Mission", text: s.mission },
+    { icon: Eye, title: "Our Vision", text: s.vision },
+  ];
   return (
     <>
       <PageBanner title="About Us" crumb="About Us" />
@@ -25,14 +25,7 @@ export default function AboutPage() {
           <Reveal>
             <h2 className="heading text-5xl md:text-[64px]">Who We Are</h2>
             <div className="mt-6 space-y-4 text-lg leading-[1.6] text-ink-2">
-              <p>
-                The Innovation Club is a student-led club at {site.college}, {site.city}. We bring together creators, developers and
-                thinkers who want to solve meaningful real-world problems using technology.
-              </p>
-              <p>
-                Our flagship event, The Social Hackathon, is a national-level 24-hour hackathon. In 2026 it drew 1000+ registered teams,
-                with 90 finalist teams from five states building on our campus.
-              </p>
+              {s.aboutParagraphs.map((p, i) => <p key={i}>{p}</p>)}
             </div>
             <div className="mt-8"><Button href="/hackathon" size="md">The Social Hackathon</Button></div>
           </Reveal>

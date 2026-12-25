@@ -4,14 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import clsx from "clsx";
-import { events } from "@/lib/data";
-
-/** Home page order: flagship first, then the club's recurring events. */
-const order = ["social-hackathon", "innovite-2026", "shark-tank", "samosa-party", "faculty-debate"];
-const panels = order.map((slug) => events.find((e) => e.slug === slug)).filter((e) => e?.short) as typeof events;
+import { useContent } from "./content-provider";
 
 /** ecell "International Reach": equal photo panels with vertical labels; hover widens one and reveals its story. */
 export function EventPanels() {
+  const { events } = useContent();
+  // Events with a short label, flagship first, then in the order set in the admin panel.
+  const panels = [...events.filter((e) => e.short && e.featured), ...events.filter((e) => e.short && !e.featured)];
   const [active, setActive] = useState<number | null>(null);
   return (
     <div className="on-dark rounded-lg bg-[#1c1c1c] p-2.5 shadow-[0_20px_50px_rgba(0,0,0,.35)]" onMouseLeave={() => setActive(null)}>

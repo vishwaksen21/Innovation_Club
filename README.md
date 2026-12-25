@@ -14,13 +14,10 @@ npm run build && npm start   # production build
 
 ## Editing content
 
-Almost all content lives in **`src/lib/data.ts`**. No component changes are needed.
+**Admin panel:** sign in at `/admin` (the "Admin" link in the footer) to edit the team, events, sponsors, hackathon editions and site text and links, and to upload images. Changes go live as soon as you save. Setting it up once takes about 10 minutes: see **[ADMIN.md](ADMIN.md)**.
 
-- **Events:** add an entry to `events` and drop the poster in `public/events/`. Give it a `short` label to show it in the home page event panels.
-- **Sponsors:** add an entry to `sponsors` and drop the logo in `public/sponsors/`. For a logo made for a coloured background, set `plate` to that colour (for example `"#000000"`).
-- **Team:** drop a photo in `public/team/` and add an entry to `team`.
-- **Hackathon editions:** `editions` (used by the home page timeline and the About page).
-- **Links and contact details:** `site` and `socials`.
+The defaults live in **`src/lib/data.ts`**. The site shows these until something is saved from the admin panel, and whenever Firebase isn't configured.
+
 - **Logo / icons:** `public/brand/`, `src/app/icon.png`, `src/app/apple-icon.png`.
 
 ## Pages

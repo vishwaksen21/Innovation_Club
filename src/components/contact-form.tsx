@@ -2,13 +2,14 @@
 
 import { Send } from "lucide-react";
 import { useState } from "react";
-import { socials } from "@/lib/data";
+import { useContent } from "./content-provider";
 
 const topics = ["Join the club", "Social Hackathon", "Sponsorship / partnership", "Something else"];
 
 /** No backend needed: composes a pre-filled email in the visitor's mail app. */
 export function ContactForm() {
   const [topic, setTopic] = useState(topics[0]);
+  const { settings: socials } = useContent();
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
